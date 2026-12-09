@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enquete 40 Anos — XXV MED UEL</title>
+<meta name="claude:search" content="Enquete interativa para a comemoração de 40 anos da XXV Turma de Medicina da UEL. Formulário com perguntas sobre interesse, convidados, investimento e viagem. Gera resposta formatada para WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Navy + Gold palette, single theme (dark elegant) */
+:root {
+  --navy: #1B2A4A;
+  --navy-light: #243560;
+  --gold: #C5A55A;
+  --gold-light: #D4BC7C;
+  --cream: #F5F0E1;
+  --cream-dark: #EDE5D0;
+  --bg: #0F1A2E;
+  --card: #1B2A4A;
+  --card-hover: #223156;
+  --text: #F5F0E1;
+  --text-muted: #9BA4B8;
+  --success: #4CAF50;
+  --radius: 12px;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+</style>
+
+<!-- HEADER -->
+<style>
+.header{
+  background:var(--navy);
+  padding:20px 24px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  border-bottom:3px solid var(--gold);
+  position:sticky;top:0;z-index:10;
+}
+.header img{width:50px;height:50px;border-radius:50%}
+.header-text h1{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);letter-spacing:0.5px}
+.header-text p{font-size:12px;color:var(--text-muted);letter-spacing:1px}
+</style>
+
+<!-- HERO -->
+<style>
+.hero{
+  text-align:center;
+  padding:32px 24px 24px;
+  background:linear-gradient(180deg,var(--navy) 0%,var(--bg) 100%);
+}
+.hero .badge{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:700;
+  font-size:11px;
+  letter-spacing:2px;
+  padding:6px 16px;
+  border-radius:20px;
+  margin-bottom:12px;
+}
+.hero h2{font-family:'Playfair Display',serif;font-size:28px;color:var(--cream);margin-bottom:8px}
+.hero p{font-size:14px;color:var(--text-muted);max-width:360px;margin:0 auto}
+</style>
+
+<!-- FORM -->
+<style>
+.form-wrap{padding:0 16px 24px;max-width:520px;margin:0 auto}
+.question-card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:20px;
+  margin-bottom:16px;
+  border:1px solid rgba(197,165,90,0.15);
+}
+.question-card .q-header{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:14px;
+}
+.q-num{
+  min-width:32px;height:32px;
+  background:var(--gold);
+  color:var(--navy);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;
+  flex-shrink:0;
+}
+.q-text{font-weight:600;font-size:15px;color:var(--cream);line-height:1.4}
+
+.name-input{
+  width:100%;
+  padding:12px 16px;
+  background:var(--navy-light);
+  border:1px solid rgba(197,165,90,0.3);
+  border-radius:8px;
+  color:var(--cream);
+  font-size:15px;
+  font-family:'Inter',sans-serif;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.name-input:focus{border-color:var(--gold)}
+.name-input::placeholder{color:var(--text-muted)}
+
+.options{display:flex;flex-direction:column;gap:8px}
+.option{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;
+  background:var(--navy-light);
+  border-radius:8px;
+  cursor:pointer;
+  border:1.5px solid transparent;
+  transition:all 0.2s;
+  user-select:none;
+}
+.option:hover{background:var(--card-hover)}
+.option.selected{border-color:var(--gold);background:rgba(197,165,90,0.1)}
+.option .check{
+  width:22px;height:22px;
+  border:2px solid var(--text-muted);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:all 0.2s;
+}
+.option.selected .check{
+  border-color:var(--gold);
+  background:var(--gold);
+}
+.option.selected .check::after{
+  content:'';
+  width:8px;height:8px;
+  background:var(--navy);
+  border-radius:50%;
+}
+.option .label{font-size:14px;color:var(--cream)}
+
+.guests-input{
+  width:80px;
+  padding:8px 12px;
+  background:var(--navy-light);
+  border:1px solid rgba(197,165,90,0.3);
+  border-radius:6px;
+  color:var(--cream);
+  font-size:14px;
+  font-family:'Inter',sans-serif;
+  text-align:center;
+  outline:none;
+  margin-left:auto;
+}
+.guests-input:focus{border-color:var(--gold)}
+
+.btn-submit{
+  display:block;
+  width:100%;
+  padding:16px;
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:700;
+  font-size:16px;
+  border:none;
+  border-radius:var(--radius);
+  cursor:pointer;
+  font-family:'Inter',sans-serif;
+  letter-spacing:0.5px;
+  transition:all 0.2s;
+  margin-top:8px;
+}
+.btn-submit:hover{filter:brightness(1.1)}
+.btn-submit:disabled{opacity:0.5;cursor:not-allowed}
+
+.success-msg{
+  display:none;
+  text-align:center;
+  padding:32px 24px;
+  margin-top:16px;
+}
+.success-msg.show{display:block}
+.success-msg .icon{font-size:48px;margin-bottom:12px}
+.success-msg h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);margin-bottom:8px}
+.success-msg p{font-size:14px;color:var(--text-muted);margin-bottom:16px}
+.success-msg .response-box{
+  background:var(--card);
+  border:1px solid rgba(197,165,90,0.2);
+  border-radius:var(--radius);
+  padding:16px;
+  text-align:left;
+  font-size:13px;
+  color:var(--cream);
+  white-space:pre-wrap;
+  margin-bottom:16px;
+  max-height:200px;
+  overflow-y:auto;
+}
+.btn-copy,.btn-whatsapp{
+  display:block;
+  width:100%;
+  padding:14px;
+  font-weight:700;
+  font-size:15px;
+  border:none;
+  border-radius:var(--radius);
+  cursor:pointer;
+  font-family:'Inter',sans-serif;
+  margin-bottom:10px;
+  transition:all 0.2s;
+}
+.btn-copy{background:var(--navy-light);color:var(--gold);border:1.5px solid var(--gold)}
+.btn-whatsapp{background:#25D366;color:#fff}
+.btn-copy:hover{background:var(--card-hover)}
+.btn-whatsapp:hover{filter:brightness(1.1)}
+
+.footer-tagline{
+  text-align:center;
+  padding:24px;
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  color:var(--gold);
+  opacity:0.7;
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-text">
+    <h1>COMEMORAÇÃO 40 ANOS</h1>
+    <p>XXV MED UEL &nbsp;|&nbsp; AMIZADES SALVAM VIDAS</p>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="badge">ENQUETE</div>
+  <h2>Queremos saber: você está dentro?</h2>
+  <p>Responda abaixo para sabermos com quem contar. Só avançamos com o planejamento se soubermos o número de interessados.</p>
+</section>
+
+<div class="form-wrap" id="formArea">
+
+  <!-- NOME -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">*</div>
+      <div class="q-text">Seu nome</div>
+    </div>
+    <input type="text" class="name-input" id="nameInput" placeholder="Digite seu nome completo">
+  </div>
+
+  <!-- Q1 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">1</div>
+      <div class="q-text">Você tem interesse em participar da comemoração de 40 anos?</div>
+    </div>
+    <div class="options" data-q="q1">
+      <div class="option" data-val="Sim, quero participar" onclick="sel(this)">
+        <div class="check"></div>
+        <div class="label">Sim, quero participar</div>
+      </div>
+      <div class="option" data-val="Não tenho interesse no momento" onclick="sel(this)">
+        <div class="check"></div>
+        <div class="label">Não tenho interesse no momento</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">2</div>
+      <div class="q-text">Você levaria convidado(s)?</div>
+    </div>
+    <div class="options" data-q="q2">
+      <div class="option" data-val="Iria sozinho(a)" onclick="sel(this)">
+        <div class="check"></div>
+        <div class="label">Iria sozinho(a)</div>
+      </div>
+      <div class="option" data-val="Levaria 1 convidado(a) — cônjuge" onclick="sel(this)">
+        <div class="check"></div>
+        <div class="label">Levaria 1 convidado(a) — cônjuge</div>
+      </div>
+      <div class="option" data-val="Levaria 2 ou mais convidados" onclick="sel(this)">
+        <div class="check"></div>
+        <div class="label" style="flex:1">Levaria 2 ou mais convidados</div>
+        <input type="number" class="guests-input" id="guestsNum" placeholder="Nº" min="2" max="20">
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">3</div>
+      <div class="q-text">Estaria disposto(a) a investir em uma festa memorável?</div>
+    </div>
+    <div class="options" data-q="q3">
+      <div class="option" data-val="Sim, estou disposto(a) a investir para fazer algo à altura" onclick="sel(this)">
+        <div class="check"></div>
+        <div class="label">Sim, estou disposto(a) a investir para fazer algo à altura</div>
+      </div>
+      <div class="option" data-val="Sim, mas preciso saber valores antes" onclick="sel(this)">
+        <div class="check"></div>
+        <div class="label">Sim, mas preciso saber valores antes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">4</div>
+      <div class="q-text">E quanto à viagem?</div>
+    </div>
+    <div class="options" data-q="q4">
+      <div class="option" data-val="Tenho interesse na viagem da turma também" onclick="sel(this)">
+        <div class="check"></div>
+        <div class="label">Tenho interesse na viagem da turma também</div>
+      </div>
+      <div class="option" data-val="Prefiro só a festa" onclick="sel(this)">
+        <div class="check"></div>
+        <div class="label">Prefiro só a festa</div>
+      </div>
+      <div class="option" data-val="Prefiro só uma grande viagem em vez de festa" onclick="sel(this)">
+        <div class="check"></div>
+        <div class="label">Prefiro só uma grande viagem em vez de festa</div>
+      </div>
+      <div class="option" data-val="Preciso de mais informações" onclick="sel(this)">
+        <div class="check"></div>
+        <div class="label">Preciso de mais informações</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-submit" id="btnSubmit" onclick="submit()">ENVIAR MINHA RESPOSTA</button>
+</div>
+
+<div class="success-msg" id="successArea">
+  <div class="icon">&#10024;</div>
+  <h3>Resposta registrada!</h3>
+  <p>Copie o texto abaixo e cole no grupo do WhatsApp para registrar sua resposta:</p>
+  <div class="response-box" id="responseText"></div>
+  <button class="btn-copy" id="btnCopy" onclick="copyText()">COPIAR TEXTO</button>
+  <button class="btn-whatsapp" onclick="openWhatsApp()">ABRIR NO WHATSAPP</button>
+</div>
+
+<div class="footer-tagline">Amizades salvam vidas.</div>
+
+<script>
+function sel(el){
+  const group=el.closest('.options');
+  group.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function getAnswer(q){
+  const group=document.querySelector(`[data-q="${q}"]`);
+  const s=group?.querySelector('.selected');
+  return s?s.dataset.val:null;
+}
+
+function submit(){
+  const name=document.getElementById('nameInput').value.trim();
+  if(!name){alert('Por favor, digite seu nome.');return}
+
+  const q1=getAnswer('q1');
+  const q2=getAnswer('q2');
+  const q3=getAnswer('q3');
+  const q4=getAnswer('q4');
+
+  if(!q1||!q2||!q3||!q4){alert('Por favor, responda todas as perguntas.');return}
+
+  let guestsInfo=q2;
+  if(q2.includes('2 ou mais')){
+    const n=document.getElementById('guestsNum').value;
+    if(n) guestsInfo=`Levaria ${n} convidados`;
+  }
+
+  const text=`🎓 *ENQUETE 40 ANOS — XXV MED UEL*\n\n`+
+    `*Nome:* ${name}\n\n`+
+    `*1. Interesse:* ${q1}\n`+
+    `*2. Convidados:* ${guestsInfo}\n`+
+    `*3. Investimento:* ${q3}\n`+
+    `*4. Viagem:* ${q4}\n\n`+
+    `_Amizades salvam vidas._`;
+
+  document.getElementById('responseText').textContent=text;
+  document.getElementById('formArea').style.display='none';
+  document.getElementById('successArea').classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  window._responseText=text;
+}
+
+function copyText(){
+  const text=window._responseText;
+  try{
+    navigator.clipboard.writeText(text);
+    document.getElementById('btnCopy').textContent='COPIADO!';
+    setTimeout(()=>{document.getElementById('btnCopy').textContent='COPIAR TEXTO'},2000);
+  }catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    document.execCommand('copy');document.body.removeChild(ta);
+    document.getElementById('btnCopy').textContent='COPIADO!';
+    setTimeout(()=>{document.getElementById('btnCopy').textContent='COPIAR TEXTO'},2000);
+  }
+}
+
+function openWhatsApp(){
+  const text=encodeURIComponent(window._responseText);
+  window.open(`https://wa.me/?text=${text}`);
+}
+</script>
+</body>
+</html>
